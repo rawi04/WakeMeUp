@@ -1,84 +1,137 @@
-# Rise (WakeMeUp)
+# Rise ☀︎
 
-> You plan your day. We plan when you wake up.
+**You plan your day. Rise plans when you wake up.**
 
-Are you tired of waking up late because you forgot to set your alarm? Rise reads your calendar, works out when you need to wake up (first commitment − arrival buffer − travel − morning routine), suggests a bedtime and keeps your alarm in step when plans change.
+Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? Or forgot to set an alarm at all before an early meeting? Rise fixes that. It looks at your calendar, works out when you actually need to get up, and keeps your alarm in step when your plans change.
+
+> **Status:** early development (MVP). It works end-to-end on a development build, but read [what doesn't work yet](#what-doesnt-work-yet) before relying on it to wake you up.
+
+---
+
+## How it works
+
+Rise answers three questions every evening:
+
+1. **When do I need to wake up tomorrow?**
+2. **When should I go to bed to get enough sleep?**
+3. **What does tomorrow look like?**
+
+It works backwards from your first commitment:
+
+```
+  09:00  Lecture starts (from your calendar)
+− 15 min  arrive a little early        (your buffer)
+− 30 min  travel to campus             (route estimate or your usual commute)
+− 45 min  morning routine              (shower, breakfast, get dressed, pack bag)
+─────────
+  07:30  ⏰ wake up
+  23:30  🛏  go to bed for 8 hours of sleep
+```
+
+Rise always shows this breakdown, so you can see exactly *why* it picked a time and change it if you want.
+
+### It's smart about your calendar
+
+- **Online vs in person.** A Zoom call at 09:00 needs no commute; a lecture across town does. Rise tells them apart automatically.
+- **The earliest need wins.** If a 09:30 meeting across town requires an earlier start than a 09:00 video call, Rise wakes you for the meeting.
+- **It ignores what doesn't matter.** Cancelled events, all-day events, last night's party and anything you mark as "doesn't affect my wake-up" are skipped.
+- **It never wakes you earlier than needed.** You set your latest preferred wake-up (say 08:00 on weekdays). Rise only goes earlier when your calendar requires it.
+- **It keeps up.** If a meeting moves from 09:00 to 10:00, your alarm moves too, and Rise tells you what changed and why.
+- **It never makes things up.** If an event has no location or there's no route estimate, Rise uses your default commute *and says so*.
+
+### Other features
 
 | | |
 |---|---|
-| `packages/engine` | Pure TypeScript scheduling engine. Deterministic, explainable, fully tested. |
-| `apps/mobile` | Expo SDK 58 / React Native app (Expo Router, strict TypeScript). Local-first. |
-| `backend` | Optional FastAPI + PostgreSQL service: accounts, backup, Google Calendar (server), route estimates. |
-| `design/` | Design system: [DESIGN.md](design/DESIGN.md) and [design-tokens.json](design/design-tokens.json). |
-| `docs/` | [Architecture & risks](docs/ARCHITECTURE.md) · [Platform capabilities (alarms, calendars)](docs/PLATFORM_CAPABILITIES.md) |
+| 🧭 **Morning routines** | "University", "Work", "Gym"… each with timed steps. Assign them to event types or weekdays. |
+| 🌙 **Bedtime suggestions** | Based on your wake-up time, sleep goal and how long you take to fall asleep. Optional reminder. |
+| 📋 **Night-before briefing** | Tomorrow at a glance: wake-up, bedtime, when to leave, your routine, conflicts and whether the alarm is set. |
+| 😴 **Smart snooze** | Before you snooze, Rise shows what it costs: *"You'll have 30 min before you need to leave"*, or a warning if you'd be late. |
+| 🌗 **Light and dark mode** | Calm, minimal design built for half-asleep eyes. |
+| 🔒 **Private by default** | Everything stays on your phone. No account needed. Rise only *reads* your calendar and never changes it. |
 
-> **Alarm reliability, read this first.** Rise currently wakes you with a local notification. It rings on time (exact alarm-clock scheduling on Android), but silent mode, Focus or Do Not Disturb can mute it, so the app labels these alarms **Needs confirmation**. Real system alarms need a native AlarmKit / AlarmManager module, described in [PLATFORM_CAPABILITIES.md](docs/PLATFORM_CAPABILITIES.md).
+---
 
-## Requirements
+## What doesn't work yet
 
-- Node 20+ and npm 10+
-- Python 3.12+ (backend)
-- PostgreSQL 15+ (backend, production)
-- Xcode or Android Studio for a development build, or EAS Build
+Being honest about this matters for an alarm app:
 
-## Setup
+- **Alarms are notifications for now.** They go off at the right time, but **silent mode, Focus or Do Not Disturb can mute them**. The app labels them "Needs confirmation" and suggests a backup alarm. Real system alarms (iOS AlarmKit, Android alarm-clock API) are next on the roadmap ([details](docs/PLATFORM_CAPABILITIES.md)).
+- **No background updates yet.** If an event changes overnight while the app is closed, the alarm updates the next time you open Rise.
+- **Google Calendar sign-in inside the app isn't built yet.** Google calendars already on your phone work today (Android: automatically; iPhone: add your Google account in Settings › Calendar › Accounts).
+- **Behaviour learning and the AI assistant** ("I need an extra 20 minutes tomorrow") are planned, not built.
+
+---
+
+## Try it yourself
+
+You'll need [Node.js](https://nodejs.org) 20+, and Xcode (iPhone) or Android Studio (Android).
 
 ```bash
-npm install                 # installs the engine and the app (npm workspaces)
-npm test                    # engine test suite
-npm run typecheck           # engine + app
-```
+git clone https://github.com/rawi04/WakeMeUp.git
+cd WakeMeUp
+npm install
 
-### Mobile app
-
-```bash
 cd apps/mobile
-npx expo run:ios            # or: npx expo run:android — builds a development client
-# later: npx expo start
+npx expo run:ios        # or: npx expo run:android
 ```
 
-Calendar access (`expo-calendar`) is **not available in Expo Go**, so use a development build. In Expo Go the app still runs and shows a clear "not available in this build" state for calendars.
+This builds a development version of the app on your simulator or a connected phone. (The free *Expo Go* app can open Rise too, but it can't read calendars, so you'll see a "not available in this build" message.)
 
-Optional environment variable (`apps/mobile/.env`):
+**Optional server.** Rise works without one. The backend adds accounts, backup and live travel times. See [backend setup](#backend-optional).
+
+---
+
+## For developers
+
+### Project layout
 
 ```
-EXPO_PUBLIC_API_URL=http://localhost:8000   # enables accounts and route estimates
+WakeMeUp/
+├── packages/engine/   The brain: pure TypeScript that calculates wake-up plans.
+│                      No UI, no phone APIs. Fully unit-tested.
+├── apps/mobile/       The app (React Native + Expo). Screens live in src/app/.
+├── backend/           Optional API (Python, FastAPI, PostgreSQL).
+├── design/            Design system: colours, type, components (DESIGN.md).
+└── docs/              Architecture, risks, and what iOS/Android actually allow.
 ```
 
-### Backend
+The important design rule: **all scheduling logic lives in `packages/engine`**. Screens never calculate times themselves; they call services, which call the engine. That makes the core logic easy to test and reason about.
+
+### Running the checks
+
+```bash
+npm test                 # engine tests (58)
+npm run typecheck        # engine + app
+cd apps/mobile && npx expo lint
+```
+
+### Backend (optional)
 
 ```bash
 cd backend
-python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-cp .env.example .env        # set RISE_SECRET_KEY, RISE_TOKEN_ENCRYPTION_KEY, RISE_DATABASE_URL
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+cp .env.example .env          # then fill in RISE_SECRET_KEY etc.
 .venv/bin/alembic upgrade head
-.venv/bin/uvicorn app.main:app --reload
-.venv/bin/python -m pytest  # API, security and migration tests (SQLite, no services needed)
+.venv/bin/uvicorn app.main:app --reload    # API docs at http://localhost:8000/docs
+.venv/bin/python -m pytest                 # 24 tests, no database needed
 ```
 
-Each optional integration answers **503 with an explanation** until it is configured:
+Point the app at it with `EXPO_PUBLIC_API_URL=http://localhost:8000` in `apps/mobile/.env`.
 
-| Feature | Variables | Where to get them |
-|---|---|---|
-| Sign in with Google | `RISE_GOOGLE_SIGNIN_CLIENT_IDS` | Google Cloud Console → OAuth client IDs (iOS/Android/Web) |
-| Google Calendar (server) | `RISE_GOOGLE_OAUTH_CLIENT_ID`, `RISE_GOOGLE_OAUTH_CLIENT_SECRET`, `RISE_TOKEN_ENCRYPTION_KEY` | OAuth client with scopes `calendar.events.readonly` and `calendar.calendarlist.readonly` (needs Google verification for production) |
-| Route estimates | `RISE_GOOGLE_MAPS_API_KEY` | Google Maps Platform with the Routes API enabled |
+Google features (sign-in, server-side calendar sync, travel times) need API keys. Until you add them, those endpoints reply with a clear "not configured" message. The variables are listed in [`backend/.env.example`](backend/.env.example).
 
-The server refuses to start in `RISE_ENVIRONMENT=production` with the default secret key or with SQLite.
+### Read more
 
-## Definition of done (MVP)
+- [Architecture, design decisions and risks](docs/ARCHITECTURE.md)
+- [What alarms and calendars can really do on iOS and Android](docs/PLATFORM_CAPABILITIES.md)
+- [Design system](design/DESIGN.md)
 
-| Requirement | Status |
-|---|---|
-| Create an account | ✅ email + password (`/auth/register`); Google ID-token sign-in needs a client ID |
-| Connect a calendar / retrieve events | ✅ device calendars (Apple; Google through phone accounts); server-side Google needs OAuth credentials |
-| Identify the next relevant commitment | ✅ engine |
-| Calculate the wake-up time, with an explanation | ✅ engine + plan screen |
-| Configure preparation routines | ✅ routines tab and editor |
-| Bedtime recommendation | ✅ |
-| Schedule an alarm through a supported native integration | ⚠️ notification-based alarms (honestly labelled); a native alarm module is still to build |
-| Recalculate when calendar events change | ✅ on launch, foreground, every 15 minutes while open, and on settings changes; ❌ no background refresh yet |
-| Prevent duplicate alarms | ✅ engine reconcile + serial queue + DB unique index |
-| Handle permission and scheduling errors | ✅ |
-| Light and dark mode | ✅ |
-| Automated tests and setup docs | ✅ 58 engine tests, 24 backend tests; app typecheck + lint |
+### Tech stack
+
+React Native · Expo SDK 58 · Expo Router · TypeScript (strict) · Zustand · Reanimated — FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL · Pydantic — Vitest · Pytest
+
+---
+
+*"Wake up when you need to. Not earlier, not later."*
