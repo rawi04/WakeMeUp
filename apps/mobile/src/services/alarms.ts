@@ -1,17 +1,16 @@
 /**
- * Alarm adapter.
+ * Alarm adapters (see docs/PLATFORM_CAPABILITIES.md).
  *
- * What is actually available (see docs/PLATFORM_CAPABILITIES.md):
- * - iOS: true alarms that break through silent mode/Focus need AlarmKit
- *   (iOS 26+, Swift-only). Rise doesn't ship that native module yet, so on iOS
- *   it schedules a time-sensitive local notification and marks the alarm
- *   "Needs confirmation".
- * - Android: expo-notifications can deliver with `alarmClock` precision via
- *   AlarmManager.setAlarmClock when exact-alarm permission is granted, but it
- *   is still a notification: Do Not Disturb or a muted channel can silence it.
+ * - iOS 26+: real system alarms through AlarmKit (local module
+ *   `modules/rise-alarmkit`). They ring through silent mode and Focus, so the
+ *   capability is `guaranteed` once the user allows alarms.
+ * - Older iOS, or a build without the module (Expo Go): a time-sensitive local
+ *   notification, marked "Needs confirmation".
+ * - Android: expo-notifications with `alarmClock` delivery via
+ *   AlarmManager.setAlarmClock when exact alarms are allowed. Still a
+ *   notification, so Do Not Disturb or a muted channel can silence it.
  *
- * Therefore `guaranteed` is always false here. A native AlarmPort can replace
- * this adapter without touching the engine or the UI.
+ * `createAlarmPort()` picks the best one; the engine and UI don't care which.
  */
 import * as Notifications from 'expo-notifications';
 // AndroidImportance / AndroidNotificationVisibility are re-exported via `export *`,
@@ -19,9 +18,11 @@ import * as Notifications from 'expo-notifications';
 /* eslint-disable import/namespace */
 import { Platform } from 'react-native';
 import type { AlarmCapability, AlarmPort } from '@rise/engine';
+import { AlarmKit, type AlarmKitAuthorization } from '../../modules/rise-alarmkit';
 
 export const ALARM_CHANNEL_ID = 'rise-wake';
 export const INFO_CHANNEL_ID = 'rise-updates';
+const NOTIFICATION_ALARM_PREFIX = 'rise-alarm-';
 
 let configured = false;
 
@@ -70,7 +71,7 @@ export async function requestExactAlarmPermission(): Promise<boolean> {
   return (await Notifications.requestExactAlarmPermissionsAsync()).granted;
 }
 
-export async function describeCapability(): Promise<AlarmCapability> {
+async function notificationCapability(): Promise<AlarmCapability> {
   const permission = await getNotificationPermission();
   if (Platform.OS === 'android') {
     const exact = await getExactAlarmPermission();
@@ -87,18 +88,18 @@ export async function describeCapability(): Promise<AlarmCapability> {
     mechanism: 'notification',
     permission,
     guaranteed: false,
-    detail: 'On iOS, Rise can currently only wake you with a notification, which silent mode and Focus can mute. Keep a backup alarm in the Clock app until native alarms are available.',
+    detail: 'This iPhone runs an iOS version without system alarms for apps (they need iOS 26), so Rise wakes you with a notification, which silent mode and Focus can mute. Keep a backup alarm in the Clock app.',
   };
 }
 
-export function createNotificationAlarmPort(): AlarmPort {
+function createNotificationAlarmPort(): AlarmPort {
   return {
-    capability: describeCapability,
+    capability: notificationCapability,
     async schedule({ id, time, label }) {
       await configureNotifications();
       const exact = await getExactAlarmPermission();
       return Notifications.scheduleNotificationAsync({
-        identifier: `rise-alarm-${id}`,
+        identifier: `${NOTIFICATION_ALARM_PREFIX}${id}`,
         content: {
           title: label,
           body: 'Good morning. Open Rise to see your plan, or snooze with context.',
@@ -118,6 +119,73 @@ export function createNotificationAlarmPort(): AlarmPort {
       await Notifications.cancelScheduledNotificationAsync(platformId);
     },
   };
+}
+
+/* ------------------------------------------------------------- AlarmKit */
+
+/** True for alarms scheduled as notifications (before AlarmKit, or on the fallback path). */
+export function isNotificationAlarm(platformId: string | null): platformId is string {
+  return platformId?.startsWith(NOTIFICATION_ALARM_PREFIX) ?? false;
+}
+
+/** True when Rise can set real system alarms (iOS 26+ with the native module). */
+export const systemAlarmsAvailable = AlarmKit !== null;
+
+function fromAlarmKit(state: AlarmKitAuthorization): NotificationPermission {
+  if (state === 'authorized') return 'granted';
+  if (state === 'notDetermined') return 'undetermined';
+  return 'denied';
+}
+
+async function alarmKitCapability(): Promise<AlarmCapability> {
+  const permission = fromAlarmKit(await AlarmKit!.getAuthorizationState());
+  return {
+    mechanism: 'native_alarm',
+    permission,
+    guaranteed: permission === 'granted',
+    detail:
+      permission === 'granted'
+        ? 'Rise sets real iPhone alarms. They ring even in silent mode or Focus, and when Rise is closed.'
+        : 'Allow Rise to set alarms so it can wake you with a real iPhone alarm.',
+  };
+}
+
+function createAlarmKitPort(kit: NonNullable<typeof AlarmKit>): AlarmPort {
+  const legacy = createNotificationAlarmPort();
+  return {
+    capability: alarmKitCapability,
+    schedule: ({ time, label }) => kit.schedule(time.getTime(), label),
+    async cancel(platformId) {
+      // Alarms set before AlarmKit support were notifications; remove those the old way.
+      if (isNotificationAlarm(platformId)) return legacy.cancel(platformId);
+      await kit.cancel(platformId);
+    },
+  };
+}
+
+/** The best alarm mechanism this device and build support. */
+export function createAlarmPort(): AlarmPort {
+  return AlarmKit ? createAlarmKitPort(AlarmKit) : createNotificationAlarmPort();
+}
+
+export function describeCapability(): Promise<AlarmCapability> {
+  return createAlarmPort().capability();
+}
+
+/** Permission for the alarm mechanism in use (AlarmKit or notifications). */
+export async function getAlarmPermission(): Promise<NotificationPermission> {
+  return AlarmKit ? fromAlarmKit(await AlarmKit.getAuthorizationState()) : getNotificationPermission();
+}
+
+/**
+ * Asks for whatever Rise needs to wake the user. With AlarmKit, also asks for
+ * notifications, which bedtime reminders and plan-change notices still use.
+ */
+export async function requestAlarmPermission(): Promise<NotificationPermission> {
+  if (!AlarmKit) return requestNotificationPermission();
+  const state = fromAlarmKit(await AlarmKit.requestAuthorization());
+  await requestNotificationPermission().catch(() => undefined);
+  return state;
 }
 
 /** One-off informational notification (plan changed, bedtime). Not an alarm. */

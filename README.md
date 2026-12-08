@@ -56,7 +56,7 @@ Rise always shows this breakdown, so you can see exactly *why* it picked a time 
 
 Being honest about this matters for an alarm app:
 
-- **Alarms are notifications for now.** They go off at the right time, but **silent mode, Focus or Do Not Disturb can mute them**. The app labels them "Needs confirmation" and suggests a backup alarm. Real system alarms (iOS AlarmKit, Android alarm-clock API) are next on the roadmap ([details](docs/PLATFORM_CAPABILITIES.md)).
+- **Real alarms on iPhone (iOS 26+) only.** On iOS 26 and later, Rise sets true system alarms with Apple's AlarmKit, which ring through silent mode and Focus. On older iPhones and on **Android**, alarms are still notifications that **silent mode, Focus or Do Not Disturb can mute**; the app labels them "Needs confirmation" and suggests a backup alarm. The alarm alert only has a Stop button for now; smart snooze is in the app ([details](docs/PLATFORM_CAPABILITIES.md)).
 - **No background updates yet.** If an event changes overnight while the app is closed, the alarm updates the next time you open Rise.
 - **Google Calendar sign-in inside the app isn't built yet.** Google calendars already on your phone work today (Android: automatically; iPhone: add your Google account in Settings › Calendar › Accounts).
 - **Behaviour learning and the AI assistant** ("I need an extra 20 minutes tomorrow") are planned, not built.

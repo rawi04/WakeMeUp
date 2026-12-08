@@ -7,7 +7,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 import { useRise } from '@/state/store';
 import { getCalendarPermission, listDeviceCalendars, requestCalendarPermission, type DeviceCalendar, type PermissionState } from '@/services/calendar';
-import { getExactAlarmPermission, getNotificationPermission, requestExactAlarmPermission, requestNotificationPermission, type NotificationPermission } from '@/services/alarms';
+import { getAlarmPermission, getExactAlarmPermission, requestAlarmPermission, requestExactAlarmPermission, systemAlarmsAvailable, type NotificationPermission } from '@/services/alarms';
 import { syncUpcoming } from '@/services/planner';
 import { COMMUTE_OPTIONS } from '@/lib/format';
 
@@ -214,29 +214,40 @@ function AlertsStep({ progress, footer, finish }: { progress: React.ReactNode; f
   const updateSettings = useRise((s) => s.updateSettings);
 
   useEffect(() => {
-    void getNotificationPermission().then(setNotif);
+    void getAlarmPermission().then(setNotif);
     void getExactAlarmPermission().then(setExact);
   }, []);
 
   const allow = async () => {
-    setNotif(await requestNotificationPermission());
+    setNotif(await requestAlarmPermission());
   };
 
   return (
-    <Screen title="Alarms" subtitle="Rise needs to be allowed to alert you to wake you up." footer={notif === 'granted' ? footer('Finish', finish) : footer('Allow notifications', () => void allow(), { skip: true })} edges={['top', 'bottom']}>
+    <Screen title="Alarms" subtitle="Rise needs to be allowed to alert you to wake you up." footer={notif === 'granted' ? footer('Finish', finish) : footer(systemAlarmsAvailable ? 'Allow alarms' : 'Allow notifications', () => void allow(), { skip: true })} edges={['top', 'bottom']}>
       {progress}
-      <Card tone="warning">
-        <View style={{ gap: space[1] }}>
-          <Text variant="headline">Be aware</Text>
-          <Text variant="callout" color="textSecondary">
-            {Platform.OS === 'ios'
-              ? 'Rise currently wakes you with a notification. Silent mode and Focus can mute it, so keep a backup alarm in the Clock app until native alarms ship.'
-              : 'Rise rings using Android’s alarm scheduling, as a notification. Do Not Disturb can still silence it.'}
-          </Text>
-        </View>
-      </Card>
-      {notif === 'denied' ? <Banner tone="danger" title="Notifications are off" message="Turn on notifications for Rise in Settings, or Rise can’t wake you." actionLabel="Open Settings" onAction={() => void Linking.openSettings()} /> : null}
-      {notif === 'granted' ? <Banner tone="accent" title="Notifications allowed" /> : null}
+      {systemAlarmsAvailable ? (
+        <Card tone="accent">
+          <View style={{ gap: space[1] }}>
+            <Text variant="headline">Real iPhone alarms</Text>
+            <Text variant="callout" color="textSecondary">
+              Rise sets system alarms that ring even in silent mode or Focus, and when Rise is closed. You can see and stop them like any other alarm.
+            </Text>
+          </View>
+        </Card>
+      ) : (
+        <Card tone="warning">
+          <View style={{ gap: space[1] }}>
+            <Text variant="headline">Be aware</Text>
+            <Text variant="callout" color="textSecondary">
+              {Platform.OS === 'ios'
+                ? 'On this iOS version Rise wakes you with a notification. Silent mode and Focus can mute it, so keep a backup alarm in the Clock app.'
+                : 'Rise rings using Android’s alarm scheduling, as a notification. Do Not Disturb can still silence it.'}
+            </Text>
+          </View>
+        </Card>
+      )}
+      {notif === 'denied' ? <Banner tone="danger" title={systemAlarmsAvailable ? 'Alarms are off' : 'Notifications are off'} message={`Turn on ${systemAlarmsAvailable ? 'alarms' : 'notifications'} for Rise in Settings, or Rise can’t wake you.`} actionLabel="Open Settings" onAction={() => void Linking.openSettings()} /> : null}
+      {notif === 'granted' ? <Banner tone="accent" title={systemAlarmsAvailable ? 'Alarms allowed' : 'Notifications allowed'} /> : null}
       {Platform.OS === 'android' && exact === false ? (
         <Banner title="Allow exact alarms" message="Without this, Android may ring several minutes late." actionLabel="Allow" onAction={() => void requestExactAlarmPermission().then(setExact)} />
       ) : null}

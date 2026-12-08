@@ -6,7 +6,7 @@ import { AlarmStatusPill, Banner, Button, Card, Divider, EmptyState, ListRow, Sc
 import { alarmStatusOf } from '@/components/plan';
 import { useNow } from '@/hooks/usePlanner';
 import { useRise } from '@/state/store';
-import { describeCapability, requestExactAlarmPermission, requestNotificationPermission } from '@/services/alarms';
+import { describeCapability, requestAlarmPermission, requestExactAlarmPermission, systemAlarmsAvailable } from '@/services/alarms';
 import { addManualAlarm, deleteAlarm, retryAlarms, setAlarmEnabled, syncUpcoming } from '@/services/planner';
 import { useTheme } from '@/theme/ThemeProvider';
 import { space } from '@/theme/tokens';
@@ -34,7 +34,7 @@ export default function AlarmsScreen() {
   const upcoming = alarms.filter((a) => new Date(a.time) > now).sort((a, b) => a.time.localeCompare(b.time));
 
   const allow = async () => {
-    const r = await requestNotificationPermission();
+    const r = await requestAlarmPermission();
     if (r === 'denied') void Linking.openSettings();
     refreshCap();
     await retryAlarms();
@@ -56,10 +56,10 @@ export default function AlarmsScreen() {
           <Card tone={cap.permission !== 'granted' ? 'danger' : cap.guaranteed ? 'accent' : 'warning'}>
             <View style={{ gap: space[2] }}>
               <Text variant="headline">
-                {cap.permission !== 'granted' ? 'Notifications are off' : cap.guaranteed ? 'System alarm' : 'Notification alarm'}
+                {cap.permission !== 'granted' ? (systemAlarmsAvailable ? 'Alarms are off' : 'Notifications are off') : cap.guaranteed ? 'System alarm' : 'Notification alarm'}
               </Text>
-              <Text variant="callout" color="textSecondary">{cap.permission !== 'granted' ? 'Rise can’t wake you until you allow notifications.' : cap.detail}</Text>
-              {cap.permission !== 'granted' ? <Button label="Allow notifications" size="sm" fullWidth={false} onPress={() => void allow()} /> : null}
+              <Text variant="callout" color="textSecondary">{cap.permission !== 'granted' ? `Rise can’t wake you until you allow ${systemAlarmsAvailable ? 'alarms' : 'notifications'}.` : cap.detail}</Text>
+              {cap.permission !== 'granted' ? <Button label={systemAlarmsAvailable ? 'Allow alarms' : 'Allow notifications'} size="sm" fullWidth={false} onPress={() => void allow()} /> : null}
               {Platform.OS === 'android' && cap.permission === 'granted' && cap.detail.includes('Exact alarms are off') ? (
                 <Button label="Allow exact alarms" size="sm" variant="secondary" fullWidth={false} onPress={() => void requestExactAlarmPermission().then(refreshCap)} />
               ) : null}

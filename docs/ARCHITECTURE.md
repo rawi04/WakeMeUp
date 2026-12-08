@@ -11,8 +11,8 @@ Rise is **local-first**. Everything needed to plan a morning (calendar access, t
 │ Application    src/services/planner.ts  (serial queue: sync, manual alarms, snooze)      │
 │        │                         │                           │                            │
 │ Integrations   services/calendar.ts   services/alarms.ts   services/api.ts (backend)      │
-│                (expo-calendar,        (expo-notifications)   (travel, account)            │
-│                 read-only)                                                                │
+│                (expo-calendar,        (AlarmKit module,      (travel, account)            │
+│                 read-only)             expo-notifications)                                │
 │ Persistence    src/state/store.ts (zustand + AsyncStorage) · SecureStore for the API token│
 └────────────────────────────────────────────┬──────────────────────────────────────────────┘
                                              │ implements ports
@@ -35,11 +35,11 @@ Rise is **local-first**. Everything needed to plan a morning (calendar access, t
 | 2. Application / business logic | `apps/mobile/src/services/planner.ts`, `packages/engine/src/sync.ts` |
 | 3. Scheduling engine | `packages/engine` (no React, no platform SDKs, no I/O) |
 | 4. Calendar integration | `apps/mobile/src/services/calendar.ts`, `backend/app/services/google.py` |
-| 5. Alarm integration | `apps/mobile/src/services/alarms.ts` (implements `AlarmPort`) |
+| 5. Alarm integration | `apps/mobile/src/services/alarms.ts` (`createAlarmPort()`), `apps/mobile/modules/rise-alarmkit` (AlarmKit, Swift) |
 | 6. Persistence | `apps/mobile/src/state/store.ts`, `backend/app/models.py` + Alembic |
 | 7. Notifications | `apps/mobile/src/services/alarms.ts` (`scheduleInfo`, channels) |
 
-Dependency injection uses the engine's **ports**. `syncDay` receives a `CalendarPort`, an `AlarmPort` and a `TravelPort`. Tests pass fakes, and the app passes the Expo adapters. A future native AlarmKit / AlarmManager module only has to implement `AlarmPort`.
+Dependency injection uses the engine's **ports**. `syncDay` receives a `CalendarPort`, an `AlarmPort` and a `TravelPort`. Tests pass fakes, and the app passes the Expo adapters. The AlarmKit module (iOS 26+) plugs in the same way; an Android AlarmManager module would too.
 
 ## The scheduling engine
 
@@ -99,7 +99,7 @@ docs/                 This file, PLATFORM_CAPABILITIES.md
 
 ## Technical risks
 
-1. **Alarm reliability (highest).** A notification is not an alarm: silent mode, Focus and Do Not Disturb can mute it. The mitigation so far is honest status labels and backup-alarm guidance; the fix is a native `AlarmPort` (see PLATFORM_CAPABILITIES.md).
+1. **Alarm reliability (highest).** On iOS 26+ Rise uses AlarmKit system alarms. Elsewhere a notification is not an alarm: silent mode, Focus and Do Not Disturb can mute it, so Rise shows honest status labels and backup-alarm guidance. Android still needs a native module (see PLATFORM_CAPABILITIES.md).
 2. **Overnight calendar changes.** The app re-plans on launch, on foreground, every 15 minutes while open, and when settings change. It does **not** re-plan in the background yet. If an event moves at 02:00, the already-scheduled alarm stays until the app is opened. Next step: `expo-background-task` (best effort, OS-throttled) plus server push from Google Calendar watch channels.
 3. **Hermes `Intl` with `timeZone`.** The engine relies on `Intl.DateTimeFormat#formatToParts` with IANA zones. Hermes supports this, but it must be checked on low-end Android builds.
 4. **Google OAuth verification.** The `calendar.events.readonly` scope is sensitive, so production needs Google's app verification.
@@ -113,7 +113,7 @@ docs/                 This file, PLATFORM_CAPABILITIES.md
 | 1 Foundation: structure, design system, navigation, auth, DB, preferences | Done |
 | 2 Calendar: device calendars (Apple, and Google via Android accounts), calendar UI, server-side Google API | Done. Server Google sync needs OAuth credentials; the mobile OAuth flow isn't wired yet |
 | 3 Scheduling: engine, routines, bedtime, explanations | Done |
-| 4 Alarms: permission handling, scheduling, updates, errors | Done as notification alarms. Native AlarmKit / AlarmManager module still to build |
+| 4 Alarms: permission handling, scheduling, updates, errors | Done. iOS 26+ uses AlarmKit; Android and older iOS use notification alarms. Android native module still to build |
 | 5 Advanced: briefing, smart snooze, travel (backend), sleep view | Done. Live travel needs a maps key and a server |
 | 6 Intelligence: behavioural learning, AI assistant | Not started (see below) |
 

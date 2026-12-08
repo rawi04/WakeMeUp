@@ -14,7 +14,8 @@
       },
       "infoPlist": {
         "NSCalendarsFullAccessUsageDescription": "Rise reads your calendar to find your first commitment each day and calculate when you need to wake up. It never changes your events.",
-        "NSCalendarsUsageDescription": "Rise reads your calendar to find your first commitment each day and calculate when you need to wake up. It never changes your events."
+        "NSCalendarsUsageDescription": "Rise reads your calendar to find your first commitment each day and calculate when you need to wake up. It never changes your events.",
+        "NSAlarmKitUsageDescription": "Rise sets your wake-up alarm for you, based on your first commitment of the day."
       }
     },
     "android": {

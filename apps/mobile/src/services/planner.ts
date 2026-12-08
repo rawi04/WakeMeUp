@@ -25,7 +25,7 @@ import {
 } from '@rise/engine';
 import { useRise } from '@/state/store';
 import { createDeviceCalendarPort } from './calendar';
-import { cancelInfo, createNotificationAlarmPort, scheduleInfo } from './alarms';
+import { cancelInfo, createAlarmPort, isNotificationAlarm, scheduleInfo, systemAlarmsAvailable } from './alarms';
 import { createBackendTravelPort } from './api';
 import { formatTime } from '@/lib/format';
 
@@ -52,6 +52,7 @@ async function run(): Promise<SyncDayResult[]> {
   const now = new Date();
   const tz = useRise.getState().preferences.timeZone;
   const today = localDate(now, tz);
+  await upgradeNotificationAlarms(now);
   const results: SyncDayResult[] = [];
   for (const date of [today, addDays(today, 1)]) results.push(await syncDate(date, now));
   return results;
@@ -70,7 +71,7 @@ async function syncDate(date: ISODate, now: Date): Promise<SyncDayResult> {
     autoSchedule: s.settings.autoSchedule,
     cachedEvents: s.cachedEvents[date] ?? null,
     calendar: createDeviceCalendarPort(s.selectedCalendarIds, s.annotations),
-    alarms: createNotificationAlarmPort(),
+    alarms: createAlarmPort(),
     travel: createBackendTravelPort(s.settings.homeAddress),
     newId: () => Crypto.randomUUID(),
     significantChangeMinutes: s.settings.significantChangeMinutes,
@@ -108,12 +109,41 @@ async function updateBedtimeReminder(date: ISODate, bedtimeAt: string, now: Date
   await scheduleInfo(id, 'Wind down', `Bed at ${formatTime(bedtimeAt, preferences.timeZone)} gets you ${formatDuration(preferences.targetSleepMinutes)} of sleep.`, at).catch(() => undefined);
 }
 
+/**
+ * Once AlarmKit is available and allowed, replaces upcoming alarms that were
+ * scheduled as notifications with real system alarms. The new alarm is set
+ * before the old notification is removed, so a failure never leaves a gap.
+ * Must run inside the serial queue.
+ */
+async function upgradeNotificationAlarms(now: Date): Promise<void> {
+  if (!systemAlarmsAvailable) return;
+  const port = createAlarmPort();
+  if (!(await port.capability()).guaranteed) return;
+  let changed = false;
+  const next: AlarmRecord[] = [];
+  for (const a of useRise.getState().alarms) {
+    if (!a.enabled || !isNotificationAlarm(a.platformId) || new Date(a.time) <= now) {
+      next.push(a);
+      continue;
+    }
+    try {
+      const platformId = await port.schedule({ id: a.id, time: new Date(a.time), label: a.label ?? 'Wake up' });
+      await port.cancel(a.platformId).catch(() => undefined);
+      next.push({ ...a, platformId, status: 'scheduled' });
+      changed = true;
+    } catch {
+      next.push(a);
+    }
+  }
+  if (changed) useRise.getState().setAlarms(next);
+}
+
 /* ---------------------------------------------------------- manual alarms */
 
 export type AlarmOpResult = { ok: true } | { ok: false; message: string };
 
 async function scheduleRecord(record: AlarmRecord): Promise<AlarmRecord> {
-  const port = createNotificationAlarmPort();
+  const port = createAlarmPort();
   const cap = await port.capability();
   if (cap.permission !== 'granted') return { ...record, status: 'requires_permission', platformId: null };
   try {
@@ -154,7 +184,7 @@ export function setAlarmEnabled(id: string, enabled: boolean): Promise<AlarmOpRe
     if (!record) return { ok: false, message: 'Alarm not found.' };
     let next: AlarmRecord;
     if (!enabled) {
-      if (record.platformId) await createNotificationAlarmPort().cancel(record.platformId).catch(() => undefined);
+      if (record.platformId) await createAlarmPort().cancel(record.platformId).catch(() => undefined);
       next = { ...record, enabled: false, status: 'disabled', platformId: null };
     } else {
       if (new Date(record.time) <= new Date()) return { ok: false, message: 'This alarm time has passed.' };
@@ -171,7 +201,7 @@ export function deleteAlarm(id: string): Promise<AlarmOpResult> {
     const { alarms, setAlarms } = useRise.getState();
     const record = alarms.find((a) => a.id === id);
     if (!record) return { ok: true };
-    if (record.platformId) await createNotificationAlarmPort().cancel(record.platformId).catch(() => undefined);
+    if (record.platformId) await createAlarmPort().cancel(record.platformId).catch(() => undefined);
     setAlarms(alarms.filter((a) => a.id !== id));
     return { ok: true };
   });
@@ -187,6 +217,7 @@ export function retryAlarms(): Promise<void> {
       updated.push(needs ? await scheduleRecord(a) : a);
     }
     useRise.getState().setAlarms(updated);
+    await upgradeNotificationAlarms(now);
   });
 }
 
@@ -212,9 +243,9 @@ export function snoozeOptions(now: Date, minutes: number[]): { minutes: number; 
 /** Schedules a one-off snooze reminder. The planned wake-up alarm itself is untouched. */
 export function snooze(minutes: number, message: string): Promise<AlarmOpResult> {
   return serial(async () => {
-    const port = createNotificationAlarmPort();
+    const port = createAlarmPort();
     const cap = await port.capability();
-    if (cap.permission !== 'granted') return { ok: false, message: 'Notifications are off, so Rise can’t snooze.' };
+    if (cap.permission !== 'granted') return { ok: false, message: 'Rise isn’t allowed to set alarms, so it can’t snooze.' };
     const now = new Date();
     try {
       await port.schedule({ id: `snooze-${Crypto.randomUUID()}`, time: addMinutes(now, minutes), label: 'Snooze over' });
