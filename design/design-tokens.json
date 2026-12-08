@@ -1,0 +1,72 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Rise design tokens. Source of truth; mirrored in apps/mobile/src/theme/tokens.ts.",
+  "color": {
+    "light": {
+      "bg": { "$value": "#F8F8F6", "$description": "Brand primary background (warm off-white)" },
+      "surface": { "$value": "#FFFFFF", "$description": "Cards and sheets" },
+      "surfaceMuted": { "$value": "#F0F1F0", "$description": "Brand secondary background; inset groups, skeletons" },
+      "border": { "$value": "#E4E6E3" },
+      "borderStrong": { "$value": "#D5D8D4" },
+      "text": { "$value": "#202321", "$description": "Brand primary text — 14.9:1 on bg" },
+      "textSecondary": { "$value": "#6E736F", "$description": "Body-size secondary text — 4.55:1 on bg (AA)" },
+      "textTertiary": { "$value": "#858A87", "$description": "Brand secondary grey — 3.3:1, large text / non-essential only" },
+      "accent": { "$value": "#91A995", "$description": "Sage. Fills, indicators, focus rings. Never text on light bg (2.4:1)" },
+      "accentInk": { "$value": "#55705A", "$description": "Sage for text and icons — ≥4.5:1" },
+      "accentSoft": { "$value": "#E7EDE8" },
+      "lavender": { "$value": "#C5BEDF", "$description": "Secondary accent: sleep & night" },
+      "lavenderInk": { "$value": "#6B5FA3", "$description": "5.2:1 on bg" },
+      "lavenderSoft": { "$value": "#EEEBF6" },
+      "danger": { "$value": "#B4483F" },
+      "dangerSoft": { "$value": "#F6E5E3" },
+      "warning": { "$value": "#8A6420" },
+      "warningSoft": { "$value": "#F5ECDB" },
+      "inverse": { "$value": "#202321", "$description": "Primary button fill" },
+      "onInverse": { "$value": "#FFFFFF" }
+    },
+    "dark": {
+      "bg": { "$value": "#171A19", "$description": "Brand dark mode (deep charcoal)" },
+      "surface": { "$value": "#1F2321" },
+      "surfaceMuted": { "$value": "#262A28" },
+      "border": { "$value": "#2E3330" },
+      "borderStrong": { "$value": "#3A403C" },
+      "text": { "$value": "#ECEEEC", "$description": "15:1" },
+      "textSecondary": { "$value": "#9BA19D", "$description": "6:1 on surface" },
+      "textTertiary": { "$value": "#7C827E" },
+      "accent": { "$value": "#A3BAA7", "$description": "Sage lifted for dark; 8.5:1" },
+      "accentInk": { "$value": "#A3BAA7" },
+      "accentSoft": { "$value": "#243028" },
+      "lavender": { "$value": "#B6AEDB" },
+      "lavenderInk": { "$value": "#B6AEDB" },
+      "lavenderSoft": { "$value": "#2A2738" },
+      "danger": { "$value": "#E07A70" },
+      "dangerSoft": { "$value": "#3A2422" },
+      "warning": { "$value": "#D9A94F" },
+      "warningSoft": { "$value": "#352C1C" },
+      "inverse": { "$value": "#ECEEEC" },
+      "onInverse": { "$value": "#171A19" }
+    }
+  },
+  "font": {
+    "family": { "regular": "Inter_400Regular", "medium": "Inter_500Medium", "semibold": "Inter_600SemiBold" }
+  },
+  "type": {
+    "display": { "size": 64, "lineHeight": 68, "weight": "semibold", "tracking": -2, "tabularNums": true },
+    "title1": { "size": 28, "lineHeight": 34, "weight": "semibold", "tracking": -0.5 },
+    "title2": { "size": 20, "lineHeight": 26, "weight": "semibold", "tracking": -0.2 },
+    "headline": { "size": 16, "lineHeight": 22, "weight": "semibold", "tracking": -0.1 },
+    "body": { "size": 16, "lineHeight": 23, "weight": "regular", "tracking": -0.1 },
+    "callout": { "size": 14, "lineHeight": 20, "weight": "regular", "tracking": 0 },
+    "footnote": { "size": 13, "lineHeight": 18, "weight": "regular", "tracking": 0 },
+    "caption": { "size": 12, "lineHeight": 16, "weight": "medium", "tracking": 0.2 }
+  },
+  "space": { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "14": 56 },
+  "radius": { "sm": 8, "md": 12, "lg": 16, "xl": 22, "pill": 999 },
+  "border": { "hairline": 1 },
+  "size": { "touchMin": 44, "rowMin": 52, "buttonMd": 50, "buttonSm": 38 },
+  "motion": {
+    "duration": { "fast": 120, "base": 200, "slow": 320 },
+    "easing": { "standard": [0.2, 0, 0, 1], "exit": [0.4, 0, 1, 1] },
+    "rule": "Respect Reduce Motion: replace movement with opacity fades."
+  }
+}
