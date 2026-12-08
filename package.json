@@ -1,0 +1,9 @@
+{
+  "name": "rise",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "test": "npm run test -w @rise/engine",
+    "typecheck": "npm run typecheck -w @rise/engine && npm run typecheck -w mobile"
+  }
+}

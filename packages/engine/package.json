@@ -1,0 +1,16 @@
+{
+  "name": "@rise/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rise wake-up scheduling engine: pure, deterministic, UI-independent.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^4.0.0"
+  }
+}

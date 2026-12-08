@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.expo/
+ios/
+android/
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+.pytest_cache/
+*.db
+.DS_Store
+coverage/
