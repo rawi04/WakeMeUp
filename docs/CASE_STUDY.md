@@ -23,6 +23,10 @@ Your calendar already holds the information needed to answer "when do I need to 
 
 ## What it does
 
+![Rise screens: onboarding, home, how the wake-up time was worked out, alarms, and dark mode](images/rise-screens.png)
+
+*Mockups designed in Figma from the app's own design tokens (colours, type scale, spacing), with light and dark themes.*
+
 ```
   09:00  Lecture starts           (from the calendar)
 − 15 min  arrive a little early   (buffer)

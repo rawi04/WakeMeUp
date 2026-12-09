@@ -4,6 +4,10 @@
 
 Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? Or forgot to set an alarm at all before an early meeting? Rise fixes that. It looks at your calendar, works out when you actually need to get up, and keeps your alarm in step when your plans change.
 
+![Rise app screens: onboarding, home, wake-up plan, alarms, and dark mode](docs/images/rise-screens.png)
+
+**→ [Project write-up](docs/CASE_STUDY.md):** what Rise does, the engineering decisions behind it, and what's next.
+
 > **Status:** early development (MVP). It works end-to-end on a development build, but read [what doesn't work yet](#what-doesnt-work-yet) before relying on it to wake you up.
 
 ---
