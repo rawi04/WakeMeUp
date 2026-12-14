@@ -6,6 +6,17 @@ import { useNextPlan, useNow, useRefresh } from '@/hooks/usePlanner';
 import { useRise } from '@/state/store';
 import { space } from '@/theme/tokens';
 import { formatDuration, formatTime } from '@/lib/format';
+import { requestAlarmPermission, systemAlarmsAvailable } from '@/services/alarms';
+import { retryAlarms, syncUpcoming } from '@/services/planner';
+
+/** A kind word for the time of day. */
+function greeting(now: Date): string {
+  const h = now.getHours();
+  if (h >= 5 && h < 12) return 'Good morning';
+  if (h >= 12 && h < 17) return 'Good afternoon';
+  if (h >= 17 && h < 22) return 'Good evening';
+  return 'Rest well';
+}
 
 export default function Home() {
   const now = useNow();
@@ -18,7 +29,7 @@ export default function Home() {
 
   if (!plan && !syncError && !lastSyncAt) {
     return (
-      <Screen title="Rise">
+      <Screen title={greeting(now)} subtitle="Getting tomorrow ready for you…">
         <Card>
           <View style={{ gap: space[3] }} accessibilityLabel="Loading your plan">
             <Skeleton width={120} height={14} />
@@ -36,7 +47,12 @@ export default function Home() {
   const c = plan?.decidingCommitment ?? null;
 
   return (
-    <Screen title="Rise" refreshing={refreshing} onRefresh={() => void refresh()}>
+    <Screen
+      title={greeting(now)}
+      subtitle={status === 'scheduled' ? 'Your alarm is set. You can rest easy.' : 'Here’s how tomorrow is looking.'}
+      refreshing={refreshing}
+      onRefresh={() => void refresh()}
+    >
       {syncError ? (
         <Banner
           tone={plan ? 'warning' : 'danger'}
@@ -51,11 +67,23 @@ export default function Home() {
         <>
           <WakeHero plan={plan} alarm={alarm} now={now} onPress={() => router.push(`/plan/${plan.date}`)} />
 
-          {status === 'requires_confirmation' || status === 'requires_permission' || status === 'failed' || status === 'none' ? (
+          {(status === 'requires_confirmation' || status === 'requires_permission') && systemAlarmsAvailable ? (
+            <Banner
+              tone="accent"
+              title="Let Rise ring like a real alarm"
+              message="Allow alarms once, and your wake-up will ring even in silent mode or Focus."
+              actionLabel="Allow alarms"
+              onAction={() =>
+                void requestAlarmPermission()
+                  .then(() => retryAlarms())
+                  .then(() => syncUpcoming())
+              }
+            />
+          ) : status === 'requires_confirmation' || status === 'requires_permission' || status === 'failed' || status === 'none' ? (
             <Banner
               tone={status === 'failed' ? 'danger' : 'warning'}
               title={
-                status === 'requires_permission' ? 'Rise can’t alert you yet' : status === 'failed' ? 'Alarm wasn’t scheduled' : status === 'none' ? 'No alarm set' : 'Keep a backup alarm'
+                status === 'requires_permission' ? 'Rise can’t alert you yet' : status === 'failed' ? 'Alarm wasn’t scheduled' : status === 'none' ? 'No alarm set' : 'A backup alarm, just in case'
               }
               message={
                 status === 'requires_permission'
@@ -64,7 +92,7 @@ export default function Home() {
                     ? 'The system refused the alarm. Check permissions and try again.'
                     : status === 'none'
                       ? 'Automatic alarms are off. Turn them on, or set an alarm yourself.'
-                      : 'This alarm is a notification, which silent mode or Focus can mute.'
+                      : 'This alarm is a notification, so silent mode or Focus could mute it. A second alarm in the Clock app keeps you covered.'
               }
               actionLabel="Review alarms"
               onAction={() => router.push('/alarms')}
@@ -77,8 +105,8 @@ export default function Home() {
               <Text variant="title2">{formatTime(plan.bedtimeAt, plan.timeZone)}</Text>
               <Text variant="footnote" color="textSecondary">{formatDuration(plan.plannedSleepMinutes)} sleep</Text>
             </Card>
-            <Card style={{ flex: 1 }}>
-              <Text variant="caption" color="textSecondary">{c?.departAt ? 'LEAVE BY' : 'FIRST EVENT'}</Text>
+            <Card tone="accent" style={{ flex: 1 }}>
+              <Text variant="caption" color="accentInk">{c?.departAt ? 'LEAVE BY' : 'FIRST EVENT'}</Text>
               <Text variant="title2">{c?.departAt ? formatTime(c.departAt, plan.timeZone) : plan.firstCommitment ? formatTime(plan.firstCommitment.start, plan.timeZone) : '—'}</Text>
               <Text variant="footnote" color="textSecondary" numberOfLines={1}>{c?.departAt ? `${formatDuration(c.travelMinutes)} travel` : plan.firstCommitment?.title ?? 'Nothing scheduled'}</Text>
             </Card>
@@ -88,7 +116,7 @@ export default function Home() {
 
           <Section title="Schedule" action={<Button label="Calendar" variant="ghost" size="sm" fullWidth={false} onPress={() => router.push('/(tabs)/calendar')} />}>
             {plan.commitments.length === 0 ? (
-              <EmptyState title="A free morning" message="Nothing on your calendar needs an early start, so Rise uses your usual wake-up time." />
+              <EmptyState title="A gentle start" message="Nothing needs you early, so you can sleep until your usual time." />
             ) : (
               <Card padded={false}>
                 {plan.commitments.map((x, i) => (

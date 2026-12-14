@@ -8,7 +8,7 @@ import { Text } from './Text';
 import { Button } from './Button';
 import { Card, type CardTone } from './Surface';
 
-type PillTone = 'accent' | 'warning' | 'danger' | 'lavender' | 'neutral';
+type PillTone = 'accent' | 'warning' | 'danger' | 'lavender' | 'peach' | 'neutral';
 
 export function Pill({ label, tone = 'neutral', glyph }: { label: string; tone?: PillTone; glyph?: string }) {
   const { colors } = useTheme();
@@ -17,6 +17,7 @@ export function Pill({ label, tone = 'neutral', glyph }: { label: string; tone?:
     warning: [colors.warningSoft, colors.warning],
     danger: [colors.dangerSoft, colors.danger],
     lavender: [colors.lavenderSoft, colors.lavenderInk],
+    peach: [colors.peachSoft, colors.peachInk],
     neutral: [colors.surfaceMuted, colors.textSecondary],
   } as const;
   const [bg, fg] = map[tone];
@@ -83,6 +84,6 @@ export function Skeleton({ width = '100%', height = 16, rounded = radius.sm }: {
 }
 
 const styles = StyleSheet.create({
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, alignSelf: 'flex-start' },
-  empty: { alignItems: 'center', gap: space[2], paddingVertical: space[4] },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 5, borderRadius: radius.pill, alignSelf: 'flex-start' },
+  empty: { alignItems: 'center', gap: space[2], paddingVertical: space[6], paddingHorizontal: space[2] },
 });

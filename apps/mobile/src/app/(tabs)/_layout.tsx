@@ -2,7 +2,7 @@ import type { ColorValue } from 'react-native';
 import { Tabs } from 'expo-router';
 import Feather from '@expo/vector-icons/Feather';
 import { useTheme } from '@/theme/ThemeProvider';
-import { fonts } from '@/theme/tokens';
+import { fonts, softShadow } from '@/theme/tokens';
 
 type IconName = React.ComponentProps<typeof Feather>['name'];
 function icon(name: IconName) {
@@ -13,14 +13,14 @@ function icon(name: IconName) {
 }
 
 export default function TabsLayout() {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.text,
+        tabBarActiveTintColor: colors.accentInk,
         tabBarInactiveTintColor: colors.textTertiary,
-        tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.border },
+        tabBarStyle: { backgroundColor: colors.surface, borderTopWidth: 0, ...softShadow(colors, scheme, 2) },
         tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11 },
       }}
     >

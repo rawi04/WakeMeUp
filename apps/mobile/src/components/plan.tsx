@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import type { AlarmRecord, AlarmStatus, ExcludedEvent, PlanWarning, PlannedCommitment, WakePlan } from '@rise/engine';
 import { Card, Pill, Text, AlarmStatusPill, Divider } from '@/components/ui';
 import { useTheme } from '@/theme/ThemeProvider';
-import { space } from '@/theme/tokens';
+import { radius, space } from '@/theme/tokens';
 import { dayLabel, formatDuration, formatRange, formatTime, relative } from '@/lib/format';
 
 export function autoAlarmFor(alarms: AlarmRecord[], date: string): AlarmRecord | undefined {
@@ -11,6 +11,18 @@ export function autoAlarmFor(alarms: AlarmRecord[], date: string): AlarmRecord |
 
 export function alarmStatusOf(alarm: AlarmRecord | undefined): AlarmStatus | 'none' {
   return alarm ? (alarm.enabled ? alarm.status : 'disabled') : 'none';
+}
+
+/** A soft, rising sun behind the wake-up time. Purely decorative. */
+function SunGlow() {
+  const { colors, scheme } = useTheme();
+  const o = scheme === 'dark' ? 0.18 : 0.45;
+  return (
+    <View pointerEvents="none" importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
+      <View style={[styles.sun, { width: 260, height: 260, top: -120, right: -90, backgroundColor: colors.peach, opacity: o * 0.5 }]} />
+      <View style={[styles.sun, { width: 150, height: 150, top: -60, right: -30, backgroundColor: colors.peach, opacity: o }]} />
+    </View>
+  );
 }
 
 /** One-line reason under the wake time. */
@@ -27,16 +39,23 @@ export function WakeHero({ plan, alarm, now, onPress }: { plan: WakePlan; alarm?
   const time = formatTime(plan.wakeAt, tz);
   const label = dayLabel(plan.date, tz, now);
   return (
-    <Card onPress={onPress} accessibilityLabel={`${label}, wake up at ${time}, ${relative(plan.wakeAt, now)}. ${planReason(plan)}`} accessibilityHint="Shows how this time was calculated" style={{ borderRadius: 22 }}>
-      <View style={{ gap: space[2], paddingVertical: space[2] }}>
+    <Card
+      tone="peach"
+      onPress={onPress}
+      accessibilityLabel={`${label}, wake up at ${time}, ${relative(plan.wakeAt, now)}. ${planReason(plan)}`}
+      accessibilityHint="Shows how this time was calculated"
+      style={{ borderRadius: radius.xl, overflow: 'hidden' }}
+    >
+      <SunGlow />
+      <View style={{ gap: space[1], paddingVertical: space[2] }}>
         <View style={styles.between}>
-          <Text variant="callout" color="textSecondary">{label} · wake up</Text>
+          <Text variant="callout" color="peachInk">{label} · wake up</Text>
           <AlarmStatusPill status={alarmStatusOf(alarm)} />
         </View>
-        <Text variant="display">{time}</Text>
+        <Text variant="display" style={{ marginTop: space[2] }}>{time}</Text>
         <Text variant="callout" color="textSecondary">{relative(plan.wakeAt, now)}</Text>
-        <Divider />
-        <Text variant="callout">{planReason(plan)}</Text>
+        <View style={{ height: space[3] }} />
+        <Text variant="body">{planReason(plan)}</Text>
       </View>
     </Card>
   );
@@ -148,6 +167,7 @@ export function ExcludedList({ excluded }: { excluded: ExcludedEvent[] }) {
 
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[2] },
+  sun: { position: 'absolute', borderRadius: 999 },
   step: { flexDirection: 'row', gap: space[3] },
   rail: { width: 12, alignItems: 'center' },
   dot: { width: 10, height: 10, borderRadius: 5, marginTop: 6 },

@@ -21,7 +21,7 @@ export function Button({ label, onPress, variant = 'primary', size: sz = 'md', l
   const { colors } = useTheme();
   const inactive = disabled || loading;
   const bg = { primary: colors.inverse, secondary: colors.surface, ghost: 'transparent', danger: colors.dangerSoft }[variant];
-  const fg = { primary: colors.onInverse, secondary: colors.text, ghost: colors.textSecondary, danger: colors.danger }[variant];
+  const fg = { primary: colors.onInverse, secondary: colors.text, ghost: colors.accentInk, danger: colors.danger }[variant];
 
   return (
     <Pressable
@@ -39,7 +39,7 @@ export function Button({ label, onPress, variant = 'primary', size: sz = 'md', l
         {
           height: sz === 'md' ? size.buttonMd : size.buttonSm,
           backgroundColor: bg,
-          borderColor: variant === 'secondary' ? colors.borderStrong : 'transparent',
+          borderColor: variant === 'secondary' ? colors.border : 'transparent',
           opacity: inactive && !loading ? 0.4 : pressed ? 0.85 : 1,
           transform: [{ scale: pressed ? 0.98 : 1 }],
           alignSelf: fullWidth ? 'stretch' : 'flex-start',
@@ -55,6 +55,6 @@ export function Button({ label, onPress, variant = 'primary', size: sz = 'md', l
 }
 
 const styles = StyleSheet.create({
-  base: { borderRadius: radius.md, borderWidth: 1, justifyContent: 'center', minWidth: size.touchMin },
+  base: { borderRadius: radius.pill, borderWidth: 1, justifyContent: 'center', minWidth: size.touchMin },
   inner: { alignItems: 'center', justifyContent: 'center' },
 });

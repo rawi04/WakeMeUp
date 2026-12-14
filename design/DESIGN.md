@@ -1,6 +1,6 @@
 # Rise Design System
 
-> Calm, precise, quietly confident. Rise is opened half-asleep at 23:40 and at 07:31 — every screen must be legible in two seconds.
+> Warm, calm, reassuring — like a soft blanket at the end of the day. Rise is opened half-asleep at 23:40 and at 07:31: every screen must be legible in two seconds and leave you feeling looked after.
 
 Tokens live in [`design-tokens.json`](design-tokens.json) (source of truth) and are mirrored in [`apps/mobile/src/theme/tokens.ts`](../apps/mobile/src/theme/tokens.ts). Components live in [`apps/mobile/src/components/ui`](../apps/mobile/src/components/ui). Screens never use raw hex values, font sizes or spacing numbers.
 
@@ -10,47 +10,53 @@ Tokens live in [`design-tokens.json`](design-tokens.json) (source of truth) and 
 2. **Explain, don't decorate.** Every number Rise shows can be traced to its source (event, route, routine, preference). Visual weight follows importance, not novelty.
 3. **Accent is a signal.** Sage means *on track / active*; lavender means *night / sleep*. If everything is green, nothing is.
 4. **Honest states.** A notification is never styled as a guaranteed alarm. Unknown, stale, failed and needs-permission states are first-class designs, not afterthoughts.
-5. **Quiet motion.** Motion confirms an action (≤320 ms); it never performs. Reduce Motion swaps movement for fades.
+5. **Warmth over sterility.** Cream instead of white-grey, espresso instead of black, a serif for the moments that matter (times, greetings), soft shadows instead of hard lines, and words that sound like a kind friend ("Good evening", "You can rest easy").
+6. **Quiet motion.** Motion confirms an action (≤320 ms); it never performs. Reduce Motion swaps movement for fades.
 
 ## Color
 
+Two themes: **Linen** (light) and **Candlelight** (dark). Neutrals are warm in both; dark mode is warm charcoal, never blue-black.
+
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | #F8F8F6 | #171A19 | App background |
-| `surface` | #FFFFFF | #1F2321 | Cards, sheets |
-| `surfaceMuted` | #F0F1F0 | #262A28 | Inset groups, skeletons, segmented track |
-| `border` / `borderStrong` | #E4E6E3 / #D5D8D4 | #2E3330 / #3A403C | 1 px card borders, dividers / inputs |
-| `text` | #202321 | #ECEEEC | Primary text |
-| `textSecondary` | #6E736F | #9BA19D | Secondary body text (AA) |
-| `textTertiary` | #858A87 | #7C827E | Large or non-essential text only |
-| `accent` | #91A995 | #A3BAA7 | Fills, progress, toggles, focus |
-| `accentInk` | #55705A | #A3BAA7 | Accent-coloured **text and icons** |
-| `lavender` / `lavenderInk` | #C5BEDF / #6B5FA3 | #B6AEDB | Sleep, bedtime, night briefing |
-| `danger` / `warning` (+ `Soft`) | #B4483F / #8A6420 | #E07A70 / #D9A94F | Errors / attention |
-| `inverse` / `onInverse` | #202321 / #FFF | #ECEEEC / #171A19 | Primary button |
+| `bg` | #FBF7F1 | #1A1715 | App background |
+| `surface` | #FFFDF9 | #24201D | Cards, sheets, tab bar |
+| `surfaceMuted` | #F4EEE5 | #2C2724 | Inset groups, skeletons, segmented track |
+| `border` / `borderStrong` | #EEE6DB / #E1D6C8 | #37312C / #453E38 | Dividers, dark-mode card edges / inputs |
+| `text` | #2E2924 | #F3ECE4 | Primary text (espresso / warm ivory) |
+| `textSecondary` | #6F675F | #B3A99E | Secondary body text (AA) |
+| `textTertiary` | #8E857B | #8C8379 | Large or non-essential text only |
+| `accent` / `accentInk` / `accentSoft` | #8FA68E / #4F6B53 / #E8EEE2 | #A9BFA6 / #B5CBB1 / #263026 | Sage: on track, active, gentle prompts |
+| `lavender` / `lavenderInk` / `lavenderSoft` | #C5BEDF / #6B5FA3 / #F0ECF6 | #BDB4E0 / #C3BBE6 / #2C2838 | Sleep, bedtime, night |
+| `peach` / `peachInk` / `peachSoft` | #F2C9A5 / #9A5B2E / #FBEBDD | #E9B48A / #F0C29C / #3A2C22 | Sunrise: the wake-up hero and morning moments |
+| `danger` / `warning` (+ `Soft`) | #B24A3E / #8A6420 | #E38375 / #E0B160 | Errors / attention |
+| `inverse` / `onInverse` | #2E2924 / #FFFDF9 | #F3ECE4 / #1A1715 | Primary button |
 
-**Accessibility decision.** The brand grey `#858A87` is 3.3:1 on `#F8F8F6` and sage `#91A995` is 2.4:1. Both fail WCAG AA for body text. They are kept for their intended roles (large or non-essential text; fills), and two "ink" tokens were added for text: `textSecondary #6E736F` (4.55:1) and `accentInk #55705A`. The primary button uses charcoal, not sage, so its label has 15.9:1 contrast.
+**Accessibility.** Every text token passes WCAG AA on the surface it is used on: `textSecondary` 5.2:1 on `bg`, `accentInk` 5.5:1 on `bg` and 5.0:1 on `accentSoft`, `peachInk` 4.6:1 on `peachSoft`, `lavenderInk` 4.8:1 on `lavenderSoft`. `accent`, `peach` and `lavender` are fills only. `textTertiary` (3.4:1) is for large or non-essential text.
 
-## Typography (Inter)
+## Typography (Fraunces + Inter)
 
-| Style | Size/LH | Weight | Notes |
+A soft serif (**Fraunces**) carries the emotional moments: the wake-up time, greetings, screen titles. **Inter** carries everything you read.
+
+| Style | Font | Size/LH | Notes |
 |---|---|---|---|
-| `display` | 64/68 | SemiBold, −2 tracking | Wake time only. Tabular numerals. |
-| `title1` | 28/34 | SemiBold | Screen titles |
-| `title2` | 20/26 | SemiBold | Card titles, secondary times |
-| `headline` | 16/22 | SemiBold | Row titles |
-| `body` | 16/23 | Regular | Default |
-| `callout` | 14/20 | Regular | Supporting text |
-| `footnote` | 13/18 | Regular | Metadata, explanations |
-| `caption` | 12/16 | Medium | Labels, pills |
+| `display` | Fraunces Medium | 68/76, −1.5 tracking | Wake time only. Tabular numerals. |
+| `title1` | Fraunces Medium | 30/36 | Greetings, screen titles |
+| `title2` | Fraunces Medium | 22/28 | Card times (bedtime, leave by) |
+| `headline` | Inter SemiBold | 16/22 | Row titles |
+| `body` | Inter Regular | 16/23 | Default |
+| `callout` | Inter Regular | 14/20 | Supporting text |
+| `footnote` | Inter Regular | 13/18 | Metadata, explanations |
+| `caption` | Inter Medium | 12/16 | Labels, pills |
+| `section` | Inter Medium | 15/20 | Section headings, sentence case (never shouty uppercase) |
 
 All text supports Dynamic Type (`allowFontScaling`, capped at 1.6× for `display` so the time never wraps).
 
 ## Space, shape, motion
 
-- **Spacing:** 4-pt scale `0 4 8 12 16 20 24 32 40 56`. Screen gutter is 20. Card padding is 16 to 20. Section gap is 32.
-- **Radius:** `sm 8` (pills, inputs), `md 12` (rows, buttons), `lg 16` (cards), `xl 22` (hero card). Corners are continuous on iOS.
-- **Borders over shadows:** cards use a 1 px `border` with no shadow. Elevation is reserved for sheets.
+- **Spacing:** 4-pt scale `0 4 8 12 16 20 24 32 40 56`. Screen gutter is 20. Card padding is 20. Sections breathe: 32 between them.
+- **Radius:** `sm 10` (inputs), `md 16` (rows), `lg 22` (cards), `xl 30` (hero card), `pill` (buttons, pills). Corners are continuous on iOS. Nothing sharp.
+- **Soft shadows over lines:** in light mode, white cards float on linen with a low, warm shadow (`shadow.soft`) and no outline. In dark mode, shadows are invisible, so cards use a hairline `border` instead. Tinted cards (sage, lavender, peach) need neither.
 - **Touch:** minimum 44×44. Rows are at least 52 tall.
 - **Motion:** `fast 120` (press feedback), `base 200` (state changes), `slow 320` (screen-level). The standard easing is `cubic-bezier(.2,0,0,1)`.
 - **Haptics:** selection tick for steppers and toggles, success for "Plan confirmed", warning for failed scheduling. Never on scroll.
@@ -65,11 +71,11 @@ All text supports Dynamic Type (`allowFontScaling`, capped at 1.6× for `display
 | `ghost` | Tertiary, inline ("Skip for now") |
 | `danger` | Destructive actions, always behind a confirmation |
 
-Sizes are `md` (50) and `sm` (38). States are default, pressed (opacity 0.85 plus 0.98 scale), disabled (40% opacity, not focusable as an action) and loading (spinner replaces the label; the width is kept and the button is disabled).
+Buttons are fully rounded pills. Sizes are `md` (54) and `sm` (40). States are default, pressed (opacity 0.85 plus 0.98 scale), disabled (40% opacity, not focusable as an action) and loading (spinner replaces the label; the width is kept and the button is disabled).
 Accessibility: `role="button"`, the label equals the visible text, and `accessibilityState.busy` is set while loading.
 
 ### Card
-A surface with a 1 px border, `lg` radius and 16 to 20 padding. The `tone` prop (`default | accent | lavender | warning | danger`) only changes the background to the matching `*Soft` token. It is pressable when `onPress` is given, which adds a chevron affordance.
+A warm surface with `lg` radius, 20 padding and a soft shadow (light) or hairline border (dark). The `tone` prop (`default | accent | lavender | peach | warning | danger`) swaps the background for the matching `*Soft` token. The Home wake-up card uses `peach` with a decorative rising-sun glow. It is pressable when `onPress` is given, which adds a chevron affordance.
 
 ### ListRow
 Title, optional subtitle, optional leading icon and an optional trailing value or control. Rows are at least 52 tall. Pressable rows show the pressed background `surfaceMuted`. They are grouped inside a `Card` with hairline dividers.
