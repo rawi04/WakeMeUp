@@ -19,6 +19,8 @@ Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? O
 
 ---
 
+<a name="how-it-works"></a>
+
 ## <img src="docs/images/readme/sun-awake.svg" width="30" alt=""> How it works
 
 Rise answers three questions every evening:
@@ -58,6 +60,8 @@ Rise always shows this breakdown, so you can see exactly *why* it picked a time 
 
 ---
 
+<a name="what-doesnt-work-yet"></a>
+
 ## <img src="docs/images/readme/sun-sleepy.svg" width="30" alt=""> What doesn't work yet
 
 Being honest about this matters for an alarm app:
@@ -68,6 +72,8 @@ Being honest about this matters for an alarm app:
 - **Behaviour learning and the AI assistant** ("I need an extra 20 minutes tomorrow") are planned, not built.
 
 ---
+
+<a name="try-it-yourself"></a>
 
 ## <img src="docs/images/readme/sun-wink.svg" width="30" alt=""> Try it yourself
 
