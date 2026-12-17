@@ -6,6 +6,15 @@ Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? O
 
 ![Rise app screens: onboarding, home, wake-up plan, alarms, and dark mode](docs/images/rise-screens.png)
 
+### Meet Sol ☀︎
+
+Sol is Rise's little sun. Sol sleeps on your home screen until your alarm, wakes up with you, and keeps empty screens company. The type pairs **Bricolage Grotesque** for times and titles with the rounded **Nunito** for reading.
+
+<p align="center">
+  <img src="docs/images/sol-home.png" alt="Home: Sol sleeps on the wake-up card until the alarm" width="240" />
+  <img src="docs/images/sol-home-dark.png" alt="Home in dark mode" width="240" />
+</p>
+
 **→ [Project write-up](docs/CASE_STUDY.md):** what Rise does, the engineering decisions behind it, and what's next.
 
 > **Status:** early development (MVP). It works end-to-end on a development build, but read [what doesn't work yet](#what-doesnt-work-yet) before relying on it to wake you up.
@@ -51,7 +60,7 @@ Rise always shows this breakdown, so you can see exactly *why* it picked a time 
 | 🌙 **Bedtime suggestions** | Based on your wake-up time, sleep goal and how long you take to fall asleep. Optional reminder. |
 | 📋 **Night-before briefing** | Tomorrow at a glance: wake-up, bedtime, when to leave, your routine, conflicts and whether the alarm is set. |
 | 😴 **Smart snooze** | Before you snooze, Rise shows what it costs: *"You'll have 30 min before you need to leave"*, or a warning if you'd be late. |
-| 🌗 **Light and dark mode** | Calm, minimal design built for half-asleep eyes. |
+| 🌗 **Light and dark mode** | Warm Linen and Candlelight themes, with Sol in both, built for half-asleep eyes. |
 | 🔒 **Private by default** | Everything stays on your phone. No account needed. Rise only *reads* your calendar and never changes it. |
 
 ---
@@ -134,7 +143,7 @@ Google features (sign-in, server-side calendar sync, travel times) need API keys
 
 ### Tech stack
 
-React Native · Expo SDK 58 · Expo Router · TypeScript (strict) · Zustand · Reanimated — FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL · Pydantic — Vitest · Pytest
+React Native · Expo SDK 58 · Expo Router · TypeScript (strict) · Zustand · Reanimated · Bricolage Grotesque + Nunito — FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL · Pydantic — Vitest · Pytest
 
 ---
 
