@@ -1,18 +1,5 @@
 <h1 align="center">Rise ☀︎</h1>
 
-<p align="center"><b>You plan your day. Rise plans when you wake up.</b></p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/header-dark.svg">
-    <img src="docs/images/readme/header-light.svg" width="100%" alt="Rise's sun mascot sleeps in a nightcap while Rise plans tomorrow backwards: lecture at 09:00, arrive early 08:45, leave at 08:15, morning routine from 07:30. The alarm is set for 07:30 with bedtime at 23:30, then the sun yawns and rises.">
-  </picture>
-</p>
-
-Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? Or forgot to set an alarm at all before an early meeting? Rise fixes that. It looks at your calendar, works out when you actually need to get up, and keeps your alarm in step when your plans change.
-
-![Rise app screens: onboarding, home, wake-up plan, alarms, and dark mode](docs/images/rise-screens.png)
-
 ### Meet Sol ☀︎
 
 Sol is Rise's little sun. Sol sleeps on your home screen until your alarm, wakes up with you, and keeps empty screens company. The type pairs **Bricolage Grotesque** for times and titles with the rounded **Nunito** for reading.
