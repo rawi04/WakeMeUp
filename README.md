@@ -1,21 +1,17 @@
+<div align="center">
+
 # Rise ☀︎
 
 **You plan your day. Rise plans when you wake up.**
 
+<img src="docs/images/sol-home.png" alt="Rise home screen: Sol the sun sleeps on the wake-up card, 08:00, alarm set" width="260" />&nbsp;&nbsp;
+<img src="docs/images/sol-home-dark.png" alt="The same screen in dark mode" width="260" />
+
+[How it works](#how-it-works) · [Meet Sol](#meet-sol) · [What doesn't work yet](#what-doesnt-work-yet) · [Try it](#try-it-yourself) · [Write-up](docs/CASE_STUDY.md)
+
+</div>
+
 Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? Or forgot to set an alarm at all before an early meeting? Rise fixes that. It looks at your calendar, works out when you actually need to get up, and keeps your alarm in step when your plans change.
-
-![Rise app screens: onboarding, home, wake-up plan, alarms, and dark mode](docs/images/rise-screens.png)
-
-### Meet Sol ☀︎
-
-Sol is Rise's little sun. Sol sleeps on your home screen until your alarm, wakes up with you, and keeps empty screens company. The type pairs **Bricolage Grotesque** for times and titles with the rounded **Nunito** for reading.
-
-<p align="center">
-  <img src="docs/images/sol-home.png" alt="Home: Sol sleeps on the wake-up card until the alarm" width="240" />
-  <img src="docs/images/sol-home-dark.png" alt="Home in dark mode" width="240" />
-</p>
-
-**→ [Project write-up](docs/CASE_STUDY.md):** what Rise does, the engineering decisions behind it, and what's next.
 
 > **Status:** early development (MVP). It works end-to-end on a development build, but read [what doesn't work yet](#what-doesnt-work-yet) before relying on it to wake you up.
 
@@ -62,6 +58,25 @@ Rise always shows this breakdown, so you can see exactly *why* it picked a time 
 | 😴 **Smart snooze** | Before you snooze, Rise shows what it costs: *"You'll have 30 min before you need to leave"*, or a warning if you'd be late. |
 | 🌗 **Light and dark mode** | Warm Linen and Candlelight themes, with Sol in both, built for half-asleep eyes. |
 | 🔒 **Private by default** | Everything stays on your phone. No account needed. Rise only *reads* your calendar and never changes it. |
+
+## Meet Sol
+
+Sol is Rise's little sun, and the face of the app. Sol keeps you company at the two moments you open Rise half asleep: late at night and first thing in the morning.
+
+| Mood | When you see it |
+|---|---|
+| 😴 **Sleeping** | On the home card until your alarm, and on empty screens. Closed eyes, a drifting "z". |
+| 👀 **Awake** | On the wake-up screen: "Good morning, rise and shine." Blinking, rays turning slowly. |
+| 😄 **Happy** | Saying hi in onboarding, and on the home card once you're up. |
+
+Sol is drawn in code (no images), never covers text, and holds still when Reduce Motion is on. Type pairs **Bricolage Grotesque** for times and titles with the rounded **Nunito** for reading. Full rules in the [design system](design/DESIGN.md).
+
+<details>
+<summary>Earlier Figma mockups (before Sol and the new type)</summary>
+
+![Rise app screens: onboarding, home, wake-up plan, alarms, and dark mode](docs/images/rise-screens.png)
+
+</details>
 
 ---
 
