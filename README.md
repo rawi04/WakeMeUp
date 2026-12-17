@@ -1,6 +1,13 @@
-# Rise ☀︎
+<h1 align="center">Rise ☀︎</h1>
 
-**You plan your day. Rise plans when you wake up.**
+<p align="center"><b>You plan your day. Rise plans when you wake up.</b></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/header-dark.svg">
+    <img src="docs/images/readme/header-light.svg" width="100%" alt="Rise's sun mascot sleeps in a nightcap while Rise plans tomorrow backwards: lecture at 09:00, arrive early 08:45, leave at 08:15, morning routine from 07:30. The alarm is set for 07:30 with bedtime at 23:30, then the sun yawns and rises.">
+  </picture>
+</p>
 
 Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? Or forgot to set an alarm at all before an early meeting? Rise fixes that. It looks at your calendar, works out when you actually need to get up, and keeps your alarm in step when your plans change.
 
@@ -12,7 +19,7 @@ Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? O
 
 ---
 
-## How it works
+## <img src="docs/images/readme/sun-awake.svg" width="30" alt=""> How it works
 
 Rise answers three questions every evening:
 
@@ -22,15 +29,10 @@ Rise answers three questions every evening:
 
 It works backwards from your first commitment:
 
-```
-  09:00  Lecture starts (from your calendar)
-− 15 min  arrive a little early        (your buffer)
-− 30 min  travel to campus             (route estimate or your usual commute)
-− 45 min  morning routine              (shower, breakfast, get dressed, pack bag)
-─────────
-  07:30  ⏰ wake up
-  23:30  🛏  go to bed for 8 hours of sleep
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/plan-dark.svg">
+  <img src="docs/images/readme/plan-light.svg" width="620" alt="Tomorrow, Thursday. 09:00 lecture starts, from your calendar. 08:45 arrive a little early, minus 15 minutes, your buffer. 08:15 travel to campus, leave now, minus 30 minutes, route estimate or your usual commute. 07:30 morning routine, minus 45 minutes: shower, breakfast, get dressed, pack bag. 07:30 wake up, the alarm Rise sets. 23:30 go to bed the night before, for 8 hours of sleep.">
+</picture>
 
 Rise always shows this breakdown, so you can see exactly *why* it picked a time and change it if you want.
 
@@ -56,7 +58,7 @@ Rise always shows this breakdown, so you can see exactly *why* it picked a time 
 
 ---
 
-## What doesn't work yet
+## <img src="docs/images/readme/sun-sleepy.svg" width="30" alt=""> What doesn't work yet
 
 Being honest about this matters for an alarm app:
 
@@ -67,7 +69,7 @@ Being honest about this matters for an alarm app:
 
 ---
 
-## Try it yourself
+## <img src="docs/images/readme/sun-wink.svg" width="30" alt=""> Try it yourself
 
 You'll need [Node.js](https://nodejs.org) 20+, and Xcode (iPhone) or Android Studio (Android).
 
@@ -138,4 +140,7 @@ React Native · Expo SDK 58 · Expo Router · TypeScript (strict) · Zustand · 
 
 ---
 
-*"Wake up when you need to. Not earlier, not later."*
+<p align="center">
+  <img src="docs/images/readme/sun-sleepy.svg" width="48" alt=""><br>
+  <i>"Wake up when you need to. Not earlier, not later."</i>
+</p>
