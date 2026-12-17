@@ -110,6 +110,8 @@ Rise always shows this breakdown, so you can see exactly *why* it picked a time 
 | 🌗 **Light and dark mode** | Warm Linen and Candlelight themes, with Sol in both, built for half-asleep eyes. |
 | 🔒 **Private by default** | Everything stays on your phone. No account needed. Rise only *reads* your calendar and never changes it. |
 
+---
+
 ## Meet Sol
 
 Sol is Rise's little sun, and the face of the app. Sol keeps you company at the two moments you open Rise half asleep: late at night and first thing in the morning.
