@@ -67,6 +67,16 @@
         "$value": "#FBEBDD",
         "$description": "Wake-up hero card"
       },
+      "sun": {
+        "$value": "#F7B84B",
+        "$description": "Sol the mascot"
+      },
+      "sunInk": {
+        "$value": "#5B3A1E"
+      },
+      "blush": {
+        "$value": "#F08C6E"
+      },
       "danger": {
         "$value": "#B24A3E"
       },
@@ -144,6 +154,16 @@
       "peachSoft": {
         "$value": "#3A2C22"
       },
+      "sun": {
+        "$value": "#E9A94A",
+        "$description": "Sol the mascot"
+      },
+      "sunInk": {
+        "$value": "#3A2412"
+      },
+      "blush": {
+        "$value": "#D9765C"
+      },
       "danger": {
         "$value": "#E38375"
       },
@@ -169,11 +189,11 @@
   },
   "font": {
     "family": {
-      "regular": "Inter_400Regular",
-      "medium": "Inter_500Medium",
-      "semibold": "Inter_600SemiBold",
-      "serif": "Fraunces_500Medium",
-      "serifBold": "Fraunces_600SemiBold"
+      "regular": "Nunito_400Regular",
+      "medium": "Nunito_600SemiBold",
+      "semibold": "Nunito_700Bold",
+      "serif": "BricolageGrotesque_600SemiBold",
+      "serifBold": "BricolageGrotesque_700Bold"
     }
   },
   "type": {
