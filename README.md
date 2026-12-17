@@ -7,13 +7,64 @@
 <img src="docs/images/sol-home.png" alt="Rise home screen: Sol the sun sleeps on the wake-up card, 08:00, alarm set" width="260" />&nbsp;&nbsp;
 <img src="docs/images/sol-home-dark.png" alt="The same screen in dark mode" width="260" />
 
-[How it works](#how-it-works) · [Meet Sol](#meet-sol) · [What doesn't work yet](#what-doesnt-work-yet) · [Try it](#try-it-yourself) · [Write-up](docs/CASE_STUDY.md)
+[How it works](#how-it-works) · [Screens](#the-app-step-by-step) · [Meet Sol](#meet-sol) · [What doesn't work yet](#what-doesnt-work-yet) · [Try it](#try-it-yourself) · [Write-up](docs/CASE_STUDY.md)
 
 </div>
 
 Ever set your alarm for 7:00, then realised your first lecture moved to 10:00? Or forgot to set an alarm at all before an early meeting? Rise fixes that. It looks at your calendar, works out when you actually need to get up, and keeps your alarm in step when your plans change.
 
 > **Status:** early development (MVP). It works end-to-end on a development build, but read [what doesn't work yet](#what-doesnt-work-yet) before relying on it to wake you up.
+
+---
+
+## The app, step by step
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/onboarding.png" alt="1 · Say hi to Sol" width="190" /><br />
+      <b>1 · Say hi to Sol</b><br />
+      <sub>Pick your calendars, usual wake-up time, sleep goal and commute.</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/home.png" alt="2 · Home" width="190" /><br />
+      <b>2 · Home</b><br />
+      <sub>Tomorrow's wake-up time, bedtime and first event. Sol sleeps until the alarm.</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/plan.png" alt="3 · Why this time?" width="190" /><br />
+      <b>3 · Why this time?</b><br />
+      <sub>Tap the time to see every step: commitment, buffer, travel, routine.</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/briefing.png" alt="4 · Night-before briefing" width="190" /><br />
+      <b>4 · Night-before briefing</b><br />
+      <sub>Tomorrow at a glance; confirm the plan and the alarm is set.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/calendar.png" alt="5 · Calendar" width="190" /><br />
+      <b>5 · Calendar</b><br />
+      <sub>Day or week view of what Rise is watching, with each day's wake-up.</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/routines.png" alt="6 · Routines" width="190" /><br />
+      <b>6 · Routines</b><br />
+      <sub>Timed morning steps per event type, like University or Gym.</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/sleep.png" alt="7 · Sleep" width="190" /><br />
+      <b>7 · Sleep</b><br />
+      <sub>Suggested bedtime, your sleep goal and how consistent the week is.</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/images/screens/wake.png" alt="8 · Wake up" width="190" /><br />
+      <b>8 · Wake up</b><br />
+      <sub>Sol says good morning. Each snooze shows what it costs before you tap.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
