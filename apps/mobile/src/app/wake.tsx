@@ -8,6 +8,7 @@ import { useNow } from '@/hooks/usePlanner';
 import { useRise } from '@/state/store';
 import { snooze, snoozeOptions } from '@/services/planner';
 import { space } from '@/theme/tokens';
+import { Sol } from '@/components/Sol';
 import { formatTime } from '@/lib/format';
 
 const TONE = { none: 'neutral', ok: 'accent', tight: 'warning', at_risk: 'danger', late: 'danger' } as const;
@@ -47,6 +48,8 @@ export default function Wake() {
   return (
     <Screen edges={['bottom']} footer={<Button label="I’m up" onPress={up} />}>
       <View style={{ gap: space[1], paddingTop: space[4] }}>
+        <Sol mood="awake" size={130} />
+        <Text variant="title2" color="peachInk">Good morning, rise and shine</Text>
         <Text variant="display">{formatTime(now.toISOString(), tz)}</Text>
         {c ? (
           <Text variant="callout" color="textSecondary">

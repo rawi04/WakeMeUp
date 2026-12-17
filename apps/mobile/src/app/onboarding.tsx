@@ -3,6 +3,7 @@ import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { Banner, Button, Card, Divider, ListRow, Screen, Section, Segmented, Stepper, Text, TimeField, ToggleRow } from '@/components/ui';
+import { Sol } from '@/components/Sol';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 import { useRise } from '@/state/store';
@@ -53,9 +54,10 @@ export default function Onboarding() {
       return (
         <Screen footer={footer('Get started', next)} edges={['top', 'bottom']}>
           <View style={styles.hero}>
-            <Text variant="caption" color="accentInk">RISE</Text>
-            <Text variant="title1" style={{ fontSize: 36, lineHeight: 42 }}>You plan your day.{'\n'}We plan when you wake up.</Text>
-            <Text variant="body" color="textSecondary">Rise reads tomorrow’s calendar, works out when you need to be up, and keeps your alarm in step when plans change.</Text>
+            <Sol mood="happy" size={150} />
+            <Text variant="caption" color="peachInk">Hi, I’m Sol</Text>
+            <Text variant="title1" style={{ fontSize: 38, lineHeight: 42 }}>You plan your day.{'\n'}I’ll plan when you wake up.</Text>
+            <Text variant="body" color="textSecondary">I read tomorrow’s calendar, work out when you need to be up, and keep your alarm in step when plans change.</Text>
           </View>
         </Screen>
       );

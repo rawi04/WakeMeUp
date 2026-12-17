@@ -34,21 +34,33 @@ Two themes: **Linen** (light) and **Candlelight** (dark). Neutrals are warm in b
 
 **Accessibility.** Every text token passes WCAG AA on the surface it is used on: `textSecondary` 5.2:1 on `bg`, `accentInk` 5.5:1 on `bg` and 5.0:1 on `accentSoft`, `peachInk` 4.6:1 on `peachSoft`, `lavenderInk` 4.8:1 on `lavenderSoft`. `accent`, `peach` and `lavender` are fills only. `textTertiary` (3.4:1) is for large or non-essential text.
 
-## Typography (Fraunces + Inter)
+## Typography (Bricolage Grotesque + Nunito)
 
-A soft serif (**Fraunces**) carries the emotional moments: the wake-up time, greetings, screen titles. **Inter** carries everything you read.
+**Bricolage Grotesque** gives Rise its voice: the wake-up time, greetings and screen titles. It is a grotesque with a bit of quirk in its curves, so big numbers feel warm instead of clinical. **Nunito** carries everything you read: rounded terminals, open shapes, easy on half-asleep eyes.
 
 | Style | Font | Size/LH | Notes |
 |---|---|---|---|
-| `display` | Fraunces Medium | 68/76, −1.5 tracking | Wake time only. Tabular numerals. |
-| `title1` | Fraunces Medium | 30/36 | Greetings, screen titles |
-| `title2` | Fraunces Medium | 22/28 | Card times (bedtime, leave by) |
-| `headline` | Inter SemiBold | 16/22 | Row titles |
-| `body` | Inter Regular | 16/23 | Default |
-| `callout` | Inter Regular | 14/20 | Supporting text |
-| `footnote` | Inter Regular | 13/18 | Metadata, explanations |
-| `caption` | Inter Medium | 12/16 | Labels, pills |
-| `section` | Inter Medium | 15/20 | Section headings, sentence case (never shouty uppercase) |
+| `display` | Bricolage Grotesque Bold | 72/78, −2.5 tracking | Wake time only. Tabular numerals. |
+| `title1` | Bricolage Grotesque Bold | 32/37 | Greetings, screen titles |
+| `title2` | Bricolage Grotesque SemiBold | 22/27 | Card times (bedtime, leave by) |
+| `headline` | Nunito Bold | 17/22 | Row titles |
+| `body` | Nunito Regular | 16/23 | Default |
+| `callout` | Nunito Regular | 14/20 | Supporting text |
+| `footnote` | Nunito Regular | 13/18 | Metadata, explanations |
+| `caption` | Nunito SemiBold | 12/16 | Labels, pills |
+| `section` | Nunito SemiBold | 15/20 | Section headings, sentence case (never shouty uppercase) |
+
+## Sol, the mascot
+
+Sol is a small sun who lives in the app (`apps/mobile/src/components/Sol.tsx`). Sol is built from plain views, with no images and no native modules, and is always decorative: the screen says the same thing in text.
+
+| Mood | Looks | Where |
+|---|---|---|
+| `sleeping` | Closed eyes, a drifting "z", slow breathing | Home card before the alarm, empty states |
+| `awake` | Open eyes that blink, rays turning slowly | Wake-up screen |
+| `happy` | Smiling eyes, open grin | Onboarding, Home card after the wake time |
+
+Rules: one Sol per screen, never on top of text, and motion stops when Reduce Motion is on. Sol speaks in the first person only in onboarding ("Hi, I'm Sol").
 
 All text supports Dynamic Type (`allowFontScaling`, capped at 1.6× for `display` so the time never wraps).
 

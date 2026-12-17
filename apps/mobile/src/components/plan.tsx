@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import type { AlarmRecord, AlarmStatus, ExcludedEvent, PlanWarning, PlannedCommitment, WakePlan } from '@rise/engine';
 import { Card, Pill, Text, AlarmStatusPill, Divider } from '@/components/ui';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Sol } from '@/components/Sol';
 import { radius, space } from '@/theme/tokens';
 import { dayLabel, formatDuration, formatRange, formatTime, relative } from '@/lib/format';
 
@@ -11,18 +12,6 @@ export function autoAlarmFor(alarms: AlarmRecord[], date: string): AlarmRecord |
 
 export function alarmStatusOf(alarm: AlarmRecord | undefined): AlarmStatus | 'none' {
   return alarm ? (alarm.enabled ? alarm.status : 'disabled') : 'none';
-}
-
-/** A soft, rising sun behind the wake-up time. Purely decorative. */
-function SunGlow() {
-  const { colors, scheme } = useTheme();
-  const o = scheme === 'dark' ? 0.18 : 0.45;
-  return (
-    <View pointerEvents="none" importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
-      <View style={[styles.sun, { width: 260, height: 260, top: -120, right: -90, backgroundColor: colors.peach, opacity: o * 0.5 }]} />
-      <View style={[styles.sun, { width: 150, height: 150, top: -60, right: -30, backgroundColor: colors.peach, opacity: o }]} />
-    </View>
-  );
 }
 
 /** One-line reason under the wake time. */
@@ -46,7 +35,10 @@ export function WakeHero({ plan, alarm, now, onPress }: { plan: WakePlan; alarm?
       accessibilityHint="Shows how this time was calculated"
       style={{ borderRadius: radius.xl, overflow: 'hidden' }}
     >
-      <SunGlow />
+      {/* Sol sleeps until the alarm, and is up once the wake time has passed */}
+      <View pointerEvents="none" style={{ position: 'absolute', right: -4, top: 52 }}>
+        <Sol mood={new Date(plan.wakeAt) > now ? 'sleeping' : 'happy'} size={104} />
+      </View>
       <View style={{ gap: space[1], paddingVertical: space[2] }}>
         <View style={styles.between}>
           <Text variant="callout" color="peachInk">{label} · wake up</Text>
@@ -167,7 +159,6 @@ export function ExcludedList({ excluded }: { excluded: ExcludedEvent[] }) {
 
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[2] },
-  sun: { position: 'absolute', borderRadius: 999 },
   step: { flexDirection: 'row', gap: space[3] },
   rail: { width: 12, alignItems: 'center' },
   dot: { width: 10, height: 10, borderRadius: 5, marginTop: 6 },
