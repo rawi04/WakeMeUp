@@ -7,6 +7,7 @@ import { radius, space } from '@/theme/tokens';
 import { Text } from './Text';
 import { Button } from './Button';
 import { Card, type CardTone } from './Surface';
+import { Sol } from '../Sol';
 
 type PillTone = 'accent' | 'warning' | 'danger' | 'lavender' | 'peach' | 'neutral';
 
@@ -48,6 +49,7 @@ export function EmptyState({ title, message, actionLabel, onAction }: { title: s
   return (
     <Card>
       <View style={styles.empty}>
+        <Sol mood="sleeping" size={96} />
         <Text variant="headline" align="center">{title}</Text>
         <Text variant="callout" color="textSecondary" align="center">{message}</Text>
         {actionLabel && onAction ? <Button label={actionLabel} onPress={onAction} variant="secondary" size="sm" fullWidth={false} /> : null}

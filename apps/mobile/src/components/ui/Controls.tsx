@@ -4,7 +4,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
 import { formatDuration } from '@rise/engine';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, size, space } from '@/theme/tokens';
+import { fonts, radius, size, space } from '@/theme/tokens';
 import { Text } from './Text';
 
 const tick = () => void Haptics.selectionAsync().catch(() => undefined);
@@ -205,7 +205,7 @@ export function Segmented<T extends string>({ options, value, onChange, label }:
             }}
             style={[styles.segment, selected && { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
-            <Text variant="footnote" color={selected ? 'text' : 'textSecondary'} style={selected ? { fontFamily: 'Inter_600SemiBold' } : undefined}>
+            <Text variant="footnote" color={selected ? 'text' : 'textSecondary'} style={selected ? { fontFamily: fonts.semibold } : undefined}>
               {o.label}
             </Text>
           </Pressable>

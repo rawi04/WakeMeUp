@@ -23,6 +23,9 @@ export const palette = {
     peach: '#F2C9A5',
     peachInk: '#9A5B2E',
     peachSoft: '#FBEBDD',
+    sun: '#F7B84B',
+    sunInk: '#5B3A1E',
+    blush: '#F08C6E',
     danger: '#B24A3E',
     dangerSoft: '#F8E6E1',
     warning: '#8A6420',
@@ -50,6 +53,9 @@ export const palette = {
     peach: '#E9B48A',
     peachInk: '#F0C29C',
     peachSoft: '#3A2C22',
+    sun: '#E9A94A',
+    sunInk: '#3A2412',
+    blush: '#D9765C',
     danger: '#E38375',
     dangerSoft: '#3C2522',
     warning: '#E0B160',
@@ -64,22 +70,23 @@ export type ColorName = keyof typeof palette.light;
 export type Colors = Record<ColorName, string>;
 
 export const fonts = {
-  regular: 'Inter_400Regular',
-  medium: 'Inter_500Medium',
-  semibold: 'Inter_600SemiBold',
-  /** Soft serif for times and titles: friendlier than a geometric sans. */
-  serif: 'Fraunces_500Medium',
-  serifBold: 'Fraunces_600SemiBold',
+  /** Nunito: rounded and friendly, easy to read half asleep. */
+  regular: 'Nunito_400Regular',
+  medium: 'Nunito_600SemiBold',
+  semibold: 'Nunito_700Bold',
+  /** Bricolage Grotesque: characterful display face for times and titles. */
+  serif: 'BricolageGrotesque_600SemiBold',
+  serifBold: 'BricolageGrotesque_700Bold',
 } as const;
 
 export type TypeVariant = 'display' | 'title1' | 'title2' | 'headline' | 'body' | 'callout' | 'footnote' | 'caption' | 'section';
 
 export const type: Record<TypeVariant, TextStyle> = {
-  display: { fontFamily: fonts.serif, fontSize: 68, lineHeight: 76, letterSpacing: -1.5, fontVariant: ['tabular-nums'] },
-  title1: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 36, letterSpacing: -0.4 },
-  title2: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, letterSpacing: -0.2 },
-  headline: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22, letterSpacing: -0.1 },
-  body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23, letterSpacing: -0.1 },
+  display: { fontFamily: fonts.serifBold, fontSize: 72, lineHeight: 78, letterSpacing: -2.5, fontVariant: ['tabular-nums'] },
+  title1: { fontFamily: fonts.serifBold, fontSize: 32, lineHeight: 37, letterSpacing: -0.8 },
+  title2: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 27, letterSpacing: -0.4 },
+  headline: { fontFamily: fonts.semibold, fontSize: 17, lineHeight: 22 },
+  body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23 },
   callout: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
   footnote: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18 },
   caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 16, letterSpacing: 0.2 },
